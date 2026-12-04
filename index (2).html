@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Simulador de Consumo de Agua — Proyecto Núm. 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#170d2e;--card:#2a1a4d;--card2:#22143f;--card3:#1c1036;--ink:#f5f0ff;--muted:#c9b8e8;--muted2:#a78fc7;--line:#4a3480;--line2:#5b439c;--sky:#c084fc;--cyan:#d8b4fe;--amber:#a78bfa;--amber2:#c4b5fd;--coral:#f0abfc;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 20% -5%,#2e1a5e 0%,var(--bg) 55%);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.08;margin:0}.mono{font-family:"IBM Plex Mono",monospace}
+.top{max-width:1180px;margin:0 auto;padding:34px 20px 6px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.top h1{font-size:clamp(32px,5.6vw,54px);letter-spacing:-.02em;margin:18px 0 16px;max-width:900px;font-weight:800}
+.top h1 em{font-style:normal;color:var(--amber)}
+.lead{font-size:16.5px;color:#ddd0f5;max-width:640px;margin:0;line-height:1.65}
+.author{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.author span{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:#e2d6f8}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 20px 42px}
+.sec-head{margin:38px 0 14px}.sec-head h2{font-size:26px;display:flex;gap:12px;align-items:baseline}
+.sec-head h2 b{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--amber)}
+.sec-head p{color:var(--muted);max-width:720px;margin:8px 0 0;font-size:15px}
+.console{display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.console{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,#2d1b52,#231442);border:1px solid var(--line2);border-radius:var(--radius);padding:18px}
+.panel h3{font-size:17px}.field-label{font-size:13px;color:var(--muted);margin:0 0 8px;font-weight:600}
+select{width:100%;background:#1e123a;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:14px;font-weight:600;min-height:48px}
+.desc-box{background:var(--card3);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:13.5px;color:#d6c8f0;line-height:1.55;margin-top:12px}
+.presets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.preset{background:#1e123a;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;min-height:64px;font-family:inherit}
+.preset strong{display:block;font-size:13px;line-height:1.25}.preset small{color:var(--muted);font-size:11.5px;display:block;margin-top:3px}
+.preset.active{border-color:var(--amber);background:rgba(167,139,250,.16)}.preset.active strong{color:var(--amber2)}
+.control{padding:15px 0 4px;border-bottom:1px solid rgba(74,52,128,.6)}
+.control-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.control-head label{font-size:13.5px;color:#e2d6f8;font-weight:500}
+.val{font-family:"IBM Plex Mono",monospace;color:var(--amber2);font-weight:700;font-size:14px;white-space:nowrap}
+.val input{width:52px;background:transparent;border:0;color:var(--amber2);font:inherit;text-align:right;outline:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:#3d2a6b;border-radius:999px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--amber);margin-top:-6px;border:3px solid #170d2e;box-shadow:0 0 0 1px var(--amber)}
+input[type=range]::-moz-range-track{height:6px;background:#3d2a6b;border-radius:999px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--amber);border:3px solid #170d2e}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#1e123a;color:var(--ink);font-weight:700;cursor:pointer;padding:10px 14px;font-size:13.5px;font-family:inherit}
+.btn.primary{background:var(--amber);color:#210a4a;border-color:var(--amber)}.btn:active{transform:scale(.98)}.btn.small{min-height:38px;padding:8px 12px;font-size:12.5px}
+.map-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.map-head h3 span{color:var(--amber2)}
+.toggle{display:flex;gap:8px}.toggle button{min-height:38px;padding:8px 14px;border-radius:9px;border:1px solid var(--line2);background:#1e123a;color:var(--muted);font-weight:700;cursor:pointer;font-size:13px;font-family:inherit}
+.toggle button.active{background:var(--amber);color:#210a4a;border-color:var(--amber)}
+.map-desc{font-size:13.5px;color:var(--muted);margin:10px 0 12px}
+canvas.main{width:100%;height:380px;display:block;background:#12081f;border:1px solid var(--line);border-radius:14px;touch-action:none}
+@media(max-width:600px){canvas.main{height:300px}}
+.scalebar{height:10px;border-radius:999px;background:linear-gradient(90deg,#4c1d95,#7c3aed,#a78bfa,#d8b4fe,#f0abfc);margin-top:14px}
+.scale-labels{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:6px}
+.caption{font-size:13.5px;color:#d6c8f0;margin:12px 0 0}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}}@media(max-width:430px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi small{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.kpi strong{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:27px;margin:6px 0 2px}
+.kpi p{margin:0;font-size:13px;color:var(--muted)}
+.kpi.hl{background:var(--sky);color:#2a0a4a;border-color:var(--sky)}.kpi.hl small,.kpi.hl p{color:rgba(42,10,74,.78)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.card h3{font-size:18px}
+.kicker{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--cyan);margin:0 0 8px}
+.hint{font-size:13.5px;color:var(--muted)}
+.formula{background:#12081f;color:#f3eaff;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.9;overflow:auto;white-space:nowrap;margin-top:14px}.formula b{color:#e9d5ff}
+.scenario{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:560px){.scenario{grid-template-columns:1fr}}
+.scenario div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px}.scenario strong{font-size:22px;display:block;font-family:"Plus Jakarta Sans",sans-serif}
+.tank-wrap{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-top:14px}
+.tank{height:150px;border:2px solid var(--line2);border-radius:14px;position:relative;overflow:hidden;background:var(--card3)}
+.tank-fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--cyan),#7c3aed);transition:height .5s ease}
+.tank-pct{position:absolute;inset:0;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:18px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 86px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.bar-track{height:12px;background:#3a2566;border-radius:999px;overflow:hidden}.bar-fill{height:100%;border-radius:999px;transition:width .4s ease}
+.bar-row b{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px}
+canvas.small{width:100%;height:290px;display:block;background:#12081f;border:1px solid var(--line);border-radius:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:10px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.note{border-left:4px solid var(--amber);background:rgba(167,139,250,.12);padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:#ede4ff;margin-top:16px}
+.gradbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;margin:10px 0 0;font-family:"IBM Plex Mono",monospace}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 34px;color:var(--muted2);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+<p class="eyebrow">Cálculo multivariable · Proyecto Núm. 7 · Universidad Politécnica de Atlautla</p>
+<h1>Consumo de agua en la escuela en <em>Atlautla</em>, Estado de México — simulador 3D</h1>
+<p class="lead">Este simulador calcula el consumo volumétrico <span class="mono">v(x, y, z, T)</span> de una escuela: el volumen total por periodo, la razón de cambio por número de alumnos y hacia dónde crece más rápido el consumo, con el gradiente, el campo direccional y el punto de silla. Mueve los controles y todo se recalcula al instante: el mapa de consumo en relieve 3D, el reparto por zonas y el volumen acumulado.</p>
+<div class="author"><span>Roldán Guzmán Meily Gorgete</span><span>Grupo 141</span><span>Ing. en Tecnologías de la Información e Innovación</span><span>UP Atlautla</span></div>
+</header>
+<div class="wrap">
+<div class="sec-head"><h2><b>01</b> Consola del simulador</h2><p>Elige un escenario de escuela, ajusta los alumnos y el consumo, y observa cómo cambian el agua y los totales. En el mapa puedes cambiar entre relieve 3D y vista desde arriba (2D); en 2D se dibujan además las flechas del gradiente ∇v.</p></div>
+<div class="console">
+<aside class="panel" aria-label="Controles del simulador">
+<p class="field-label">Escuela (escenario)</p>
+<select id="escenario"><option value="ejemplo" selected>Ejemplo del proyecto — 200 alumnos</option><option value="mediana">Escuela mediana — 350 alumnos</option><option value="grande">Escuela grande — 600 alumnos</option><option value="custom">Personalizado — mueve los controles</option></select>
+<div class="desc-box" id="escenarioDesc">El ejemplo de tu documento: 200 alumnos × 15 litros por alumno al día, en un periodo de 20 días. Es el punto de partida para comparar.</div>
+<p class="field-label" style="margin-top:18px">Casos del proyecto (presets)</p>
+<div class="presets"><button class="preset active" id="presetEjemplo" type="button"><strong>Ejemplo</strong><small>200 · 15 L/día</small></button><button class="preset" id="presetReal" type="button"><strong>350 × 18 L</strong><small>Escuela mediana</small></button><button class="preset" id="presetAhorro" type="button"><strong>Con ahorro</strong><small>200 · 15 L · −20%</small></button></div>
+<div class="control"><div class="control-head"><label for="alumnos">Número de alumnos, N</label><span class="val"><input id="alumnosNum" type="number" value="200" min="10" max="1000"> alumnos</span></div><input id="alumnos" type="range" min="10" max="1000" step="10" value="200"></div>
+<div class="control"><div class="control-head"><label for="litros">Consumo por alumno, c</label><span class="val"><input id="litrosNum" type="number" value="15" min="1" max="60" step="0.5"> L/día</span></div><input id="litros" type="range" min="1" max="60" step="0.5" value="15"></div>
+<div class="control"><div class="control-head"><label for="dias">Días del periodo, D</label><span class="val"><input id="diasNum" type="number" value="20" min="1" max="31"> días</span></div><input id="dias" type="range" min="1" max="31" step="1" value="20"></div>
+<div class="control"><div class="control-head"><label for="extra">Alumnos extra</label><span class="val">+<input id="extraNum" type="number" value="10" min="0" max="200"></span></div><input id="extra" type="range" min="0" max="200" step="5" value="10"></div>
+<div class="control"><div class="control-head"><label for="ahorro">Meta de ahorro</label><span class="val"><input id="ahorroNum" type="number" value="0" min="0" max="60"> %</span></div><input id="ahorro" type="range" min="0" max="60" step="5" value="0"></div>
+<div style="display:flex;gap:10px;margin-top:16px"><button class="btn primary" id="btnAnim" type="button" style="flex:1">▶ Animación en vivo</button><button class="btn" id="btnReset" type="button">↺ Ejemplo</button></div>
+<p class="hint" style="margin:10px 0 0">Recorre sola los controles: alumnos 100 → 600 y consumo 10 → 30 L, en bucle. El mapa y los totales se mueven al mismo tiempo.</p>
+<div class="note"><strong>Cómo leerlo:</strong> <span class="mono">x, y, z</span> es el lugar (baños, cocina, jardín…) y <span class="mono">T</span> es el tiempo. Por eso el consumo no es un solo número: cambia según dónde y cuándo se usa el agua.</div>
+</aside>
+<section class="panel" aria-label="Mapa de consumo en 3D">
+<div class="map-head"><h3>Mapa de consumo en 3D — <span id="mapTitle">Ejemplo del proyecto</span></h3><div class="toggle"><button id="btn3d" class="active" type="button">Relieve 3D</button><button id="btn2d" type="button">Desde arriba (2D)</button></div></div>
+<p class="map-desc">Cada punto de la escuela tiene una altura y un color según su consumo <span class="mono">v(x, y) = x² − y²</span>, escalado con tu consumo por alumno: forma una silla — sube en una dirección y baja en la otra. El punto rosa es el <strong>punto de silla (0, 0)</strong>. En la vista 2D se dibujan las flechas del gradiente ∇v.</p>
+<canvas id="mainCanvas" class="main" width="900" height="480"></canvas>
+<div class="scalebar"></div><div class="scale-labels"><span>Menor consumo</span><span id="scaleMax">Mayor consumo · c = 15 L/día</span></div>
+<p class="caption" id="mapCaption"></p>
+<div class="dl-row"><button class="btn small" id="btnCsv" type="button">⬇ Descargar CSV</button><button class="btn small" id="btnPng" type="button">⬇ Captura del mapa (PNG)</button></div>
+<p class="hint" style="margin:10px 0 0">El CSV trae las métricas actuales y la tabla de zonas; el PNG captura el mapa tal como se ve.</p>
+</section>
+</div>
+<div class="sec-head"><h2><b>02</b> Resultados y el cálculo, paso a paso</h2><p>Con los mismos datos de la consola: el volumen sale de <span class="mono">V = N × c × D</span> y la razón de cambio dice cuánto suma cada alumno extra.</p></div>
+<section class="kpis"><article class="kpi hl"><small>Volumen total · periodo</small><strong id="kTotal">60,000 L</strong><p id="kTotalM3"></p></article><article class="kpi"><small>Consumo por día</small><strong id="kDia">3,000 L</strong><p id="kDiaM3"></p></article><article class="kpi"><small>Razón de cambio · dV/dN</small><strong id="kRazon">15 L</strong><p>por cada alumno extra, por día</p></article><article class="kpi"><small>Por alumno extra · periodo</small><strong id="kRazonPeriodo">300 L</strong><p id="kRazonPeriodoTxt"></p></article></section>
+<div class="grid2">
+<section class="card"><p class="kicker">El cálculo</p><h3>Así sale tu resultado</h3><div class="formula" id="formula"></div><div class="scenario"><div><small class="hint">Si entran <b id="scExtraLabel">10</b> alumnos más</small><strong id="scExtra"></strong><span class="hint" id="scExtraTxt"></span></div><div><small class="hint">Con tu meta de ahorro</small><strong id="scAhorro"></strong><span class="hint" id="scAhorroTxt"></span></div></div></section>
+<section class="card"><p class="kicker">La cisterna</p><h3>¿Cuánto es eso en la práctica?</h3><div class="tank-wrap"><div class="tank"><div class="tank-fill" id="tankFill"></div><div class="tank-pct" id="tankPct"></div></div><div><p style="margin:0 0 6px"><strong id="tankTitle"></strong></p><p class="hint" id="tankTxt" style="margin:0"></p></div></div></section>
+</div>
+<div class="sec-head"><h2><b>03</b> ¿Dónde se va el agua y cómo se acumula?</h2><p>El reparto por zonas es la parte <span class="mono">(x, y, z)</span> del modelo y el acumulado es la parte <span class="mono">T</span>.</p></div>
+<div class="grid2" style="margin-top:0">
+<section class="card"><p class="kicker">Reparto por zonas · v(x, y, z, T)</p><h3>¿Dónde se va el agua?</h3><p class="hint">Reparto de referencia para el simulador.</p><div id="zones" style="margin-top:8px"></div><p class="hint" id="zoneTop" style="margin-top:12px"></p></section>
+<section class="card"><p class="kicker">Con el paso de los días</p><h3>Volumen acumulado</h3><p class="hint">Cada día se suma lo mismo si N y c no cambian: la línea es recta y su pendiente es el consumo diario.</p><div id="lineChart" style="margin-top:12px"></div><div class="legend"><span><i style="background:var(--sky)"></i>Acumulado</span><span id="lineFinal"></span></div></section>
+</div>
+<div class="sec-head"><h2><b>04</b> Campo direccional y gradiente</h2><p>Cada flecha es el gradiente <span class="mono">∇v = (2x, −2y)</span>: apunta hacia donde el consumo crece más rápido.</p></div>
+<div class="grid2" style="margin-top:0">
+<section class="card"><p class="kicker">Campo direccional</p><h3>Hacia dónde crece más rápido</h3><canvas id="fieldCanvas" class="small" width="640" height="360" style="margin-top:12px"></canvas><div class="legend"><span><i style="background:var(--sky)"></i>Crece lento</span><span><i style="background:var(--amber)"></i>Crece medio</span><span><i style="background:var(--coral)"></i>Crece rápido</span></div></section>
+<section class="card"><p class="kicker">Tu punto</p><h3>Calcula el gradiente donde quieras</h3>
+<div class="control"><div class="control-head"><label for="px">Posición x</label><span class="val"><input id="pxNum" type="number" value="2" min="-5" max="5" step="0.5"> x</span></div><input id="px" type="range" min="-5" max="5" step="0.5" value="2"></div>
+<div class="control"><div class="control-head"><label for="py">Posición y</label><span class="val"><input id="pyNum" type="number" value="1" min="-5" max="5" step="0.5"> y</span></div><input id="py" type="range" min="-5" max="5" step="0.5" value="1"></div>
+<p id="gradResult" class="gradbox"></p><div class="note"><strong>Punto de silla:</strong> en (0, 0) el gradiente es cero, pero no es máximo ni mínimo — como el centro de una silla de montar, en una dirección sube y en la otra baja.</div></section>
+</div>
+<section class="card" style="margin-top:38px"><p class="kicker">05 · Para tu exposición · en sencillo</p><h3 style="font-size:20px">Qué decir de cada gráfico</h3><div class="grid2" style="margin-top:10px"><div><h3>Gradiente ∇v</h3><p class="hint">“Es la flecha que señala hacia dónde crece más rápido el consumo. Si sigo esa flecha, llego antes a la zona que más agua gasta.”</p><h3 style="margin-top:14px">Campo direccional</h3><p class="hint">“Es el mapa completo de flechas en toda la escuela. De un vistazo se ve qué zonas empujan el consumo hacia arriba.”</p></div><div><h3>Punto de silla</h3><p class="hint">“Es el punto donde la flecha se hace cero, pero no es ni el máximo ni el mínimo: como el centro de una silla de montar, en una dirección sube y en la otra baja.”</p><h3 style="margin-top:14px">Razón de cambio dV/dN</h3><p class="hint" id="speechRazon"></p></div></div></section>
+</div>
+<footer>Simulador basado en “Modelo matemático del consumo de agua en una escuela — Proyecto Núm. 7” · Roldán Guzmán Meily Gorgete, Grupo 141, Universidad Politécnica de Atlautla. Estilo de consola y mapa 3D inspirado en el simulador de iluminación pública de Atlautla que compartiste, adaptado a tu tema. Los porcentajes por zona y la superficie v(x, y) = x² − y² son la representación didáctica del proyecto; los totales salen de V = N × c × D.</footer>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var fmt=new Intl.NumberFormat('es-MX');var fmt1=new Intl.NumberFormat('es-MX',{maximumFractionDigits:1});
+var zonesData=[{name:'Baños',pct:45,color:'#c084fc'},{name:'Bebederos',pct:15,color:'#a78bfa'},{name:'Cocina / comedor',pct:15,color:'#e879f9'},{name:'Limpieza',pct:15,color:'#f0abfc'},{name:'Jardín / riego',pct:10,color:'#8b5cf6'}];
+var viewMode='3d';
+var escenarios={ejemplo:{N:200,c:15,D:20,E:10,A:0,title:'Ejemplo del proyecto',desc:'El ejemplo de tu documento: 200 alumnos × 15 litros por alumno al día, en un periodo de 20 días. Es el punto de partida para comparar.'},mediana:{N:350,c:18,D:20,E:10,A:0,title:'Escuela mediana — 350 alumnos',desc:'Una escuela mediana: 350 alumnos × 18 litros al día. Sirve para ver qué pasa cuando crece la matrícula.'},grande:{N:600,c:20,D:22,E:25,A:0,title:'Escuela grande — 600 alumnos',desc:'Una escuela grande: 600 alumnos × 20 litros al día en 22 días. Aquí el volumen ya rebasa una cisterna de 100 m³.'},custom:{title:'Personalizado',desc:'Estás moviendo los controles a mano: el escenario es personalizado y todo se recalcula con tus valores.'}};
+var settingScenario=false;
+function bind(rId,nId){var r=$(rId),n=$(nId);r.addEventListener('input',function(){n.value=r.value;if(!settingScenario&&['alumnos','litros','dias'].indexOf(rId)>=0)setScenarioUI('custom');if(['alumnos','litros','dias','extra','ahorro'].indexOf(rId)>=0)clearPresets();update();});n.addEventListener('input',function(){if(n.value!==''){r.value=n.value;update();}});}
+bind('alumnos','alumnosNum');bind('litros','litrosNum');bind('dias','diasNum');bind('extra','extraNum');bind('ahorro','ahorroNum');bind('px','pxNum');bind('py','pyNum');
+function setScenarioUI(k){$('escenario').value=k;$('escenarioDesc').textContent=escenarios[k].desc;$('mapTitle').textContent=escenarios[k].title;}
+function applyScenario(k){if(k==='custom'){setScenarioUI('custom');update();return;}var e=escenarios[k];settingScenario=true;setVals(e.N,e.c,e.D,e.E,e.A);settingScenario=false;setScenarioUI(k);clearPresets();if(k==='ejemplo')$('presetEjemplo').classList.add('active');if(k==='mediana')$('presetReal').classList.add('active');update();}
+$('escenario').addEventListener('change',function(){applyScenario(this.value);});
+function clearPresets(){['presetEjemplo','presetReal','presetAhorro'].forEach(function(id){$(id).classList.remove('active');});}
+$('presetEjemplo').addEventListener('click',function(){applyScenario('ejemplo');});
+$('presetReal').addEventListener('click',function(){applyScenario('mediana');});
+$('presetAhorro').addEventListener('click',function(){settingScenario=true;setVals(200,15,20,10,20);settingScenario=false;setScenarioUI('custom');$('escenarioDesc').textContent='El ejemplo con una meta de ahorro del 20%: mismos alumnos y consumo, pero cuidando el agua se ahorra una quinta parte del total.';clearPresets();this.classList.add('active');update();});
+$('btnReset').addEventListener('click',function(){stopAnim();applyScenario('ejemplo');});
+function setVals(N,c,D,E,A){$('alumnos').value=N;$('alumnosNum').value=N;$('litros').value=c;$('litrosNum').value=c;$('dias').value=D;$('diasNum').value=D;$('extra').value=E;$('extraNum').value=E;$('ahorro').value=A;$('ahorroNum').value=A;}
+$('btn3d').addEventListener('click',function(){viewMode='3d';this.classList.add('active');$('btn2d').classList.remove('active');update();});
+$('btn2d').addEventListener('click',function(){viewMode='2d';this.classList.add('active');$('btn3d').classList.remove('active');update();});
+$('btnCsv').addEventListener('click',function(){var s=state(),vD=s.N*s.c,vT=vD*s.D;var rows=[['Simulador Consumo Agua - Proyecto Num 7'],['Alumnos',s.N],['c L/dia',s.c],['Dias',s.D],['Volumen dia L',Math.round(vD)],['Volumen total L',Math.round(vT)],['Volumen total m3',(vT/1000).toFixed(2)],[],['Zona','%','Litros']];zonesData.forEach(function(z){rows.push([z.name,z.pct,Math.round(vT*z.pct/100)]);});var csv=rows.map(function(r){return r.join(',');}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='simulador-consumo-agua.csv';a.click();});
+$('btnPng').addEventListener('click',function(){var a=document.createElement('a');a.href=$('mainCanvas').toDataURL('image/png');a.download='mapa-consumo-agua.png';a.click();});
+var animId=null,animT=0;function stopAnim(){if(animId){clearInterval(animId);animId=null;$('btnAnim').textContent='▶ Animación en vivo';}}
+$('btnAnim').addEventListener('click',function(){if(animId){stopAnim();return;}this.textContent='⏸ Detener animación';animId=setInterval(function(){animT+=0.04;var N=Math.round((350+250*Math.sin(animT))/10)*10;var c=Math.round((20+10*Math.sin(animT*1.3+1))*2)/2;settingScenario=true;$('alumnos').value=N;$('alumnosNum').value=N;$('litros').value=c;$('litrosNum').value=c;settingScenario=false;setScenarioUI('custom');update();},90);});
+function state(){return{N:parseFloat($('alumnos').value)||0,c:parseFloat($('litros').value)||0,D:parseFloat($('dias').value)||0,E:parseFloat($('extra').value)||0,A:parseFloat($('ahorro').value)||0,px:parseFloat($('px').value)||0,py:parseFloat($('py').value)||0};}
+function update(){var s=state(),vDia=s.N*s.c,vTotal=vDia*s.D,m3=vTotal/1000,rp=s.c*s.D,ex=s.E*rp,ah=vTotal*s.A/100;
+$('kTotal').textContent=fmt.format(Math.round(vTotal))+' L';$('kTotalM3').textContent=fmt1.format(m3)+' m³ en '+s.D+' días';$('kDia').textContent=fmt.format(Math.round(vDia))+' L';$('kDiaM3').textContent=fmt1.format(vDia/1000)+' m³ al día';$('kRazon').textContent=fmt1.format(s.c)+' L';$('kRazonPeriodo').textContent=fmt.format(Math.round(rp))+' L';$('kRazonPeriodoTxt').textContent='en '+s.D+' días';
+$('formula').innerHTML='V día = N × c = <b>'+fmt.format(s.N)+' × '+fmt1.format(s.c)+' = '+fmt.format(Math.round(vDia))+' L/día</b><br>V total = V día × D = <b>'+fmt.format(Math.round(vDia))+' × '+s.D+' = '+fmt.format(Math.round(vTotal))+' L = '+fmt1.format(m3)+' m³</b><br>dV/dN = c × D = <b>'+fmt1.format(s.c)+' × '+s.D+' = '+fmt.format(Math.round(rp))+' L por alumno extra</b>';
+$('scExtraLabel').textContent=s.E;$('scExtra').textContent='+'+fmt.format(Math.round(ex))+' L';$('scExtraTxt').textContent='más en el periodo · nuevo total: '+fmt.format(Math.round(vTotal+ex))+' L';$('scAhorro').textContent='−'+fmt.format(Math.round(ah))+' L';$('scAhorroTxt').textContent=s.A>0?('Nuevo total con ahorro: '+fmt.format(Math.round(vTotal-ah))+' L'):'Mueve la meta de ahorro para verlo';$('speechRazon').textContent='“Cada alumno extra suma '+fmt1.format(s.c)+' litros al día, es decir '+fmt.format(Math.round(rp))+' litros en '+s.D+' días.”';$('scaleMax').textContent='Mayor consumo · c = '+fmt1.format(s.c)+' L/día';$('mapCaption').textContent='Con '+fmt.format(s.N)+' alumnos y '+fmt1.format(s.c)+' L por alumno: '+fmt.format(Math.round(vDia))+' L al día y '+fmt.format(Math.round(vTotal))+' L en '+s.D+' días. La zona que más gasta es Baños, con '+fmt.format(Math.round(vTotal*0.45))+' L en el periodo.';
+var pct=Math.min(100,m3);$('tankFill').style.height=pct+'%';$('tankPct').textContent=Math.round(pct)+'%';$('tankTitle').textContent='Equivale a llenar el '+Math.round(pct)+'% de una cisterna de 100 m³.';$('tankTxt').textContent='También son '+fmt.format(Math.round(vTotal/1000))+' tinacos de 1,000 litros'+(m3>100?' — harían falta '+Math.ceil(m3/100)+' cisternas de 100 m³.':'.');
+renderZones(vTotal);renderLine(vDia,s.D,vTotal);drawMain(s.c);drawField(s.px,s.py);renderGrad(s.px,s.py);}
+function renderZones(vT){var h='';zonesData.forEach(function(z){h+='<div class="bar-row"><span>'+z.name+'<br><small style="color:var(--muted)">'+z.pct+'%</small></span><div class="bar-track"><div class="bar-fill" style="width:'+(z.pct*2)+'%;background:'+z.color+'"></div></div><b>'+fmt.format(Math.round(vT*z.pct/100))+' L</b></div>';});$('zones').innerHTML=h;$('zoneTop').innerHTML='La zona que más gasta es <strong style="color:var(--ink)">Baños</strong> con '+fmt.format(Math.round(vT*0.45))+' L en el periodo.';}
+function renderLine(vDia,D,vT){var W=560,H=190,pL=54,pB=28,pT=12,pR=10,iw=W-pL-pR,ih=H-pT-pB,pts='';for(var d=0;d<=D;d++){var x=pL+iw*d/D,y=pT+ih-ih*(vDia*d)/vT;pts+=(d===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';}var area=pts+'L'+(pL+iw)+' '+(pT+ih)+' L'+pL+' '+(pT+ih)+' Z',g='';for(var i=0;i<=4;i++){var gy=pT+ih*i/4;g+='<line x1="'+pL+'" y1="'+gy+'" x2="'+(pL+iw)+'" y2="'+gy+'" stroke="#4a3480"/><text x="'+(pL-8)+'" y="'+(gy+4)+'" text-anchor="end" font-size="11" fill="#c9b8e8">'+fmt.format(Math.round(vT*(4-i)/4/1000))+' m³</text>';}$('lineChart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;background:#12081f;border:1px solid var(--line);border-radius:12px"><path d="'+area+'" fill="rgba(192,132,252,.20)"/><path d="'+pts+'" fill="none" stroke="#c084fc" stroke-width="3"/>'+g+'<text x="'+(pL+iw/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="11" fill="#c9b8e8">Días del periodo →</text></svg>';$('lineFinal').textContent='Al día '+D+': '+fmt.format(Math.round(vT))+' L ('+fmt1.format(vT/1000)+' m³)';}
+function setupCanvas(cv,h){var dpr=window.devicePixelRatio||1,rect=cv.getBoundingClientRect(),w=Math.max(300,rect.width);cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx:ctx,w:w,h:h};}
+function colorFor(t){var stops=[[76,29,149],[124,58,237],[167,139,250],[216,180,254],[240,171,252]];t=Math.max(0,Math.min(1,t));var seg=Math.min(3,Math.floor(t*4)),f=t*4-seg,a=stops[seg],b=stops[seg+1];return'rgb('+Math.round(a[0]+(b[0]-a[0])*f)+','+Math.round(a[1]+(b[1]-a[1])*f)+','+Math.round(a[2]+(b[2]-a[2])*f)+')';}
+function drawMain(c){if(viewMode==='2d')drawTopDown(c);else drawSurface(c);}
+function drawSurface(c){var cv=$('mainCanvas'),hh=window.innerWidth<600?300:380,o=setupCanvas(cv,hh),ctx=o.ctx,W=o.w,H=o.h;ctx.fillStyle='#12081f';ctx.fillRect(0,0,W,H);var scale=Math.max(.55,Math.min(1.6,c/15)),N=15,cx=W/2,cy=H/2+16,sx=Math.min(15,W/42),sy=sx*0.5,sz=36*scale;function proj(x,y){var z=(x*x-y*y)/25;return{x:cx+(x-y)*sx*1.35,y:cy+(x+y)*sy-z*sz,z:z,depth:x+y};}var cells=[];for(var i=0;i<N-1;i++)for(var j=0;j<N-1;j++){var x0=-5+10*i/(N-1),x1=-5+10*(i+1)/(N-1),y0=-5+10*j/(N-1),y1=-5+10*(j+1)/(N-1),p=[proj(x0,y0),proj(x1,y0),proj(x1,y1),proj(x0,y1)],avg=(p[0].z+p[1].z+p[2].z+p[3].z)/4;cells.push({p:p,avg:avg,depth:(x0+x1+y0+y1)/2});}cells.sort(function(a,b){return a.depth-b.depth});cells.forEach(function(cell){ctx.beginPath();ctx.moveTo(cell.p[0].x,cell.p[0].y);for(var k=1;k<4;k++)ctx.lineTo(cell.p[k].x,cell.p[k].y);ctx.closePath();ctx.fillStyle=colorFor((cell.avg+1)/2);ctx.globalAlpha=.94;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='rgba(18,8,31,.35)';ctx.stroke();});var s0=proj(0,0);ctx.beginPath();ctx.moveTo(s0.x,s0.y-44);ctx.lineTo(s0.x,s0.y);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.stroke();ctx.beginPath();ctx.arc(s0.x,s0.y-46,5,0,7);ctx.fillStyle='#f5d0fe';ctx.fill();ctx.beginPath();ctx.arc(s0.x,s0.y,6,0,7);ctx.fillStyle='#e879f9';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();ctx.font='700 12px Inter';ctx.fillStyle='#f5f0ff';ctx.fillText('Punto de silla',s0.x+10,s0.y-4);ctx.font='12px Inter';ctx.fillStyle='#c9b8e8';ctx.fillText('Eje x → lugar en la escuela',14,H-12);ctx.fillText('Altura = consumo v(x, y)',14,20);}
+function drawTopDown(c){var cv=$('mainCanvas'),hh=window.innerWidth<600?300:380,o=setupCanvas(cv,hh),ctx=o.ctx,W=o.w,H=o.h,cols=30,rows=20,cw=W/cols,ch=H/rows;for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){var x=-5+10*(i+.5)/cols,y=5-10*(j+.5)/rows,v=(x*x-y*y)/25;ctx.fillStyle=colorFor((v+1)/2);ctx.fillRect(i*cw,j*ch,cw+1,ch+1);}var cx=W/2,cy=H/2,unit=Math.min(W,H)/11;for(var gx=-4;gx<=4;gx++)for(var gy=-4;gy<=4;gy++){if(!gx&&!gy)continue;var vx=2*gx,vy=-2*gy,m=Math.sqrt(vx*vx+vy*vy)||1,L=Math.min(15,5+m*1.1),ax=cx+gx*unit,ay=cy-gy*unit,dx=vx/m*L,dy=-vy/m*L;arrow(ctx,ax-dx/2,ay-dy/2,ax+dx/2,ay+dy/2,'rgba(255,255,255,.92)');}ctx.beginPath();ctx.arc(cx,cy,7,0,7);ctx.fillStyle='#e879f9';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();ctx.font='700 12px Inter';ctx.fillStyle='#fff';ctx.fillText('silla (0,0) · flechas = ∇v',cx+12,cy-10);}
+function arrow(ctx,x1,y1,x2,y2,col){ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();var a=Math.atan2(y2-y1,x2-x1),l=6;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-l*Math.cos(a-.45),y2-l*Math.sin(a-.45));ctx.lineTo(x2-l*Math.cos(a+.45),y2-l*Math.sin(a+.45));ctx.closePath();ctx.fill();}
+function drawField(px,py){var cv=$('fieldCanvas'),o=setupCanvas(cv,290),ctx=o.ctx,W=o.w,H=o.h;ctx.fillStyle='#12081f';ctx.fillRect(0,0,W,H);var cx=W/2,cy=H/2,unit=Math.min(W,H)/11;ctx.strokeStyle='#4a3480';ctx.beginPath();ctx.moveTo(cx,10);ctx.lineTo(cx,H-10);ctx.moveTo(10,cy);ctx.lineTo(W-10,cy);ctx.stroke();for(var gx=-4;gx<=4;gx++)for(var gy=-4;gy<=4;gy++){if(!gx&&!gy)continue;var vx=2*gx,vy=-2*gy,m=Math.sqrt(vx*vx+vy*vy)||1,L=Math.min(15,5+m*1.1),x=cx+gx*unit,y=cy-gy*unit,dx=vx/m*L,dy=-vy/m*L,t=Math.min(1,m/11);arrow(ctx,x-dx/2,y-dy/2,x+dx/2,y+dy/2,t>.66?'#f0abfc':(t>.33?'#c084fc':'#a78bfa'));}ctx.beginPath();ctx.arc(cx,cy,6,0,7);ctx.fillStyle='#e879f9';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();var sx=cx+px*unit,sy=cy-py*unit,gvx=2*px,gvy=-2*py,gm=Math.sqrt(gvx*gvx+gvy*gvy)||1;arrow(ctx,sx,sy,sx+gvx/gm*34,sy-gvy/gm*34,'#fff');ctx.beginPath();ctx.arc(sx,sy,5,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.font='700 12px Inter';ctx.fillStyle='#f5f0ff';ctx.fillText('silla (0,0)',cx+10,cy-10);ctx.fillText('tu punto ('+px+', '+py+')',Math.min(W-130,sx+10),Math.max(16,sy-10));}
+function renderGrad(px,py){var gx=2*px,gy=-2*py,m=Math.sqrt(gx*gx+gy*gy);$('gradResult').textContent=(px===0&&py===0)?'∇v(0, 0) = (0, 0) → Estás en el punto de silla: el gradiente es cero.':'∇v('+px+', '+py+') = ('+gx+', '+gy+') · |∇v| = '+fmt1.format(m)+' → El consumo crece más rápido hacia esa dirección.';}
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(update,150);});update();
+})();
+</script>
+</body>
+</html>
